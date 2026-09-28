@@ -6,7 +6,7 @@ export const NAV_LINKS = [
 ] as const
 
 export const STATS = [
-  { number: '4', label: 'Integrantes' },
+  { number: '3', label: 'Integrantes' },
   { number: '10+', label: 'Tecnologías' },
   { number: 'Web', label: 'Especialidad' },
   { number: '100%', label: 'Dedicación' },
@@ -120,29 +120,16 @@ export const TEAM_MEMBERS: TeamMember[] = [
     ],
   },
   {
-    initials: 'DR',
-    name: 'Dalvin Ramírez',
-    role: 'Sublíder',
-    badge: 'Co-líder',
+    initials: 'DC',
+    name: 'Danis Chirinos',
+    role: 'Asesor',
+    badge: 'Asesoría',
     badgeVariant: 'teal',
     socials: [
-      { type: 'github', href: '#', label: 'GitHub de Dalvin Ramírez' },
-      { type: 'instagram', href: '#', label: 'Instagram de Dalvin Ramírez' },
-      { type: 'linkedin', href: '#', label: 'LinkedIn de Dalvin Ramírez' },
-      { type: 'beacons', href: '#', label: 'Beacons de Dalvin Ramírez' },
-    ],
-  },
-  {
-    initials: 'RC',
-    name: 'Raimond Caldera',
-    role: 'Dev',
-    badge: 'Desarrollador',
-    badgeVariant: 'gray',
-    socials: [
-      { type: 'github', href: '#', label: 'GitHub de Raimond Caldera' },
-      { type: 'instagram', href: '#', label: 'Instagram de Raimond Caldera' },
-      { type: 'linkedin', href: '#', label: 'LinkedIn de Raimond Caldera' },
-      { type: 'beacons', href: '#', label: 'Beacons de Raimond Caldera' },
+      { type: 'github', href: '#', label: 'GitHub de Danis Chirinos' },
+      { type: 'instagram', href: '#', label: 'Instagram de Danis Chirinos' },
+      { type: 'linkedin', href: '#', label: 'LinkedIn de Danis Chirinos' },
+      { type: 'beacons', href: '#', label: 'Beacons de Danis Chirinos' },
     ],
   },
   {
