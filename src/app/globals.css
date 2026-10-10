@@ -235,11 +235,31 @@ img, svg {
 
 /* ===== LOGO ===== */
 .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex-shrink: 0;
+  text-decoration: none;
+  color: var(--white);
+  position: relative;
+  z-index: 1;
+}
+
+.logo__mark {
+  display: block;
+  height: 1.05rem;
+  width: auto;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.logo__wordmark {
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 1.25rem;
   letter-spacing: -0.02em;
-  color: var(--white);
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .logo__accent {
