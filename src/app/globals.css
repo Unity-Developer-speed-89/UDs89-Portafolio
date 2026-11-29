@@ -407,6 +407,57 @@ img, svg {
   height: 100%;
 }
 
+.hero__circuit-traces {
+  opacity: 0.12;
+}
+
+.hero__circuit-flow path {
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 12 88;
+  opacity: 0.22;
+  animation-name: hero-circuit-flow;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  filter: drop-shadow(0 0 3px rgba(0, 212, 200, 0.28));
+}
+
+.hero__circuit-particles {
+  opacity: 0.38;
+}
+
+.hero__circuit-node {
+  opacity: 0.12;
+  animation: hero-circuit-node-pulse 3.4s ease-in-out infinite;
+}
+
+@keyframes hero-circuit-flow {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes hero-circuit-node-pulse {
+  0%,
+  100% {
+    opacity: 0.12;
+  }
+  50% {
+    opacity: 0.38;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__circuit-flow,
+  .hero__circuit-particles {
+    display: none;
+  }
+
+  .hero__circuit-node {
+    animation: none;
+  }
+}
+
 .hero__content {
   position: relative;
   z-index: 1;
