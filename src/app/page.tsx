@@ -1,4 +1,5 @@
 import About from '@/components/team/About'
+import Contact from '@/components/team/Contact'
 import Footer from '@/components/team/Footer'
 import Hero from '@/components/team/Hero'
 import Navbar from '@/components/team/Navbar'
@@ -16,6 +17,7 @@ export default function Home() {
         <Stack />
         <Projects />
         <Team />
+        <Contact />
       </main>
       <Footer />
     </>

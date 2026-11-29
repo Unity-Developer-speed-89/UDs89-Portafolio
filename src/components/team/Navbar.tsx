@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { NAV_LINKS } from '@/lib/team'
 import Logo from './Logo'
 
-const SECTION_IDS = ['hero', 'nosotros', 'stack', 'proyectos', 'equipo'] as const
+const SECTION_IDS = ['hero', 'nosotros', 'stack', 'proyectos', 'equipo', 'contacto'] as const
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)

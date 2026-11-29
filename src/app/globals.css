@@ -774,6 +774,64 @@ img, svg {
 }
 
 /* ===== FOOTER ===== */
+/* ===== CONTACTO ===== */
+.contact {
+  padding-bottom: 5rem;
+}
+
+.contact__inner {
+  max-width: 640px;
+}
+
+.contact__title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 2.25rem;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+}
+
+.contact__text {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+.contact__email {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+  text-underline-offset: 6px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.contact__email:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.contact__email svg {
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.contact__email:hover svg {
+  opacity: 1;
+}
+
 .footer {
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   padding: 2rem 0;
@@ -809,6 +867,14 @@ img, svg {
 
   .section-title {
     font-size: 2rem;
+  }
+
+  .contact__title {
+    font-size: 2.75rem;
+  }
+
+  .contact__email {
+    font-size: 1.75rem;
   }
 
   .nosotros-grid {

@@ -1,8 +1,14 @@
+export const CONTACT_EMAIL = 'contact@uds89.com'
+
+export const CONTACT_TEXT =
+  'Estamos abiertos a proyectos, colaboraciones y consultas. Cuéntanos tu idea y el equipo UDs89 te responderá lo antes posible.'
+
 export const NAV_LINKS = [
   { href: '#nosotros', label: 'Nosotros', section: 'nosotros' },
   { href: '#stack', label: 'Stack', section: 'stack' },
   { href: '#proyectos', label: 'Proyectos', section: 'proyectos' },
   { href: '#equipo', label: 'Equipo', section: 'equipo' },
+  { href: '#contacto', label: 'Contacto', section: 'contacto' },
 ] as const
 
 export const STATS = [
