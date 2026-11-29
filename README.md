@@ -1,6 +1,6 @@
-# UDS89 — Technological Services
+# UDs89 — Technological Services
 
-Sitio del equipo UDS89. Página de una sola vista con secciones de presentación, stack tecnológico, proyectos e integrantes. Construido con **Next.js** y exportado como sitio estático para **GitHub Pages**.
+Sitio del equipo UDs89. Página de una sola vista con secciones de presentación, stack tecnológico, proyectos e integrantes. Construido con **Next.js** y exportado como sitio estático para **GitHub Pages**.
 
 ## Stack
 

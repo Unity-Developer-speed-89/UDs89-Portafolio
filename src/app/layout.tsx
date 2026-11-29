@@ -11,9 +11,9 @@ const spaceGrotesk = Space_Grotesk({
 })
 
 export const metadata: Metadata = {
-  title: 'UDS89 — Technological Services',
+  title: 'UDs89 — Technological Services',
   description:
-    'UDS89 Technological Services — Equipo de desarrolladores apasionados por construir soluciones digitales con bases sólidas.',
+    'UDs89 Technological Services — Equipo de desarrolladores apasionados por construir soluciones digitales con bases sólidas.',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -10,7 +10,7 @@ type LogoProps = {
 
 export default function Logo({ href = '#hero' }: LogoProps) {
   return (
-    <a href={href} className="logo" aria-label="UDS89 — Inicio">
+    <a href={href} className="logo" aria-label="UDs89 — Inicio">
       <Image
         src={LOGO_MARK_SRC}
         alt=""
@@ -21,7 +21,7 @@ export default function Logo({ href = '#hero' }: LogoProps) {
         aria-hidden
       />
       <span className="logo__wordmark">
-        UDS<span className="logo__accent">89</span>
+        UDs<span className="logo__accent">89</span>
       </span>
     </a>
   )
