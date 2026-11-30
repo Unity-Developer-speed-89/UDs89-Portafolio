@@ -13,8 +13,8 @@ export const NAV_LINKS = [
 
 export const STATS = [
   { number: '3', label: 'Integrantes' },
+  { number: '7+', label: 'Proyectos' },
   { number: '10+', label: 'Tecnologías' },
-  { number: 'Web', label: 'Especialidad' },
   { number: '100%', label: 'Dedicación' },
 ] as const
 
@@ -67,25 +67,60 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
-    emoji: '🚀',
-    tag: 'Web App',
-    name: 'Nombre del Proyecto',
-    description: 'Descripción breve del proyecto. Explica qué hace y qué tecnologías usó el equipo.',
-    href: '#',
-  },
-  {
-    emoji: '⚡',
-    tag: 'API',
-    name: 'Nombre del Proyecto',
-    description: 'Descripción breve del proyecto. Explica qué hace y qué tecnologías usó el equipo.',
-    href: '#',
+    emoji: '🎓',
+    tag: 'Sistema académico',
+    name: 'GRAU — UPTZ',
+    description:
+      'Gestión académica universitaria: pensum, matrícula, notas, evaluación docente y reportes. Next.js, NestJS y PostgreSQL.',
+    href: 'https://grau.uptzulia.edu.ve/',
   },
   {
     emoji: '🌐',
-    tag: 'Sitio Web',
-    name: 'Nombre del Proyecto',
-    description: 'Descripción breve del proyecto. Explica qué hace y qué tecnologías usó el equipo.',
-    href: '#',
+    tag: 'Sitio web',
+    name: 'Portal UPTZ',
+    description:
+      'Sitio institucional de la Universidad Politécnica Territorial del Zulia: oferta académica, servicios estudiantiles y noticias.',
+    href: 'https://www.uptzulia.edu.ve/',
+  },
+  {
+    emoji: '🚚',
+    tag: 'Web App',
+    name: 'SIGUM',
+    description:
+      'Registro de camiones de agua por parroquia, con dashboard, ficha por vehículo y códigos QR. Next.js y NestJS.',
+    href: 'https://github.com/ejeoxlac/SIGUM',
+  },
+  {
+    emoji: '🏘️',
+    tag: 'Web App',
+    name: 'SCCSC',
+    description:
+      'Sistema comunitario de Cabimas para registrar y dar seguimiento a necesidades por parroquia, con mapas y paneles de gestión.',
+    href: 'https://github.com/ejeoxlac/SCCSC',
+  },
+  {
+    emoji: '🔥',
+    tag: 'Panel interno',
+    name: 'SPGAS',
+    description:
+      'Panel de cobranza y facturación de gas para operación interna. Frontend en Next.js y API en Go con PostgreSQL.',
+    href: 'https://github.com/Unity-Developer-speed-89/SPGAS',
+  },
+  {
+    emoji: '📜',
+    tag: 'Web App',
+    name: 'PIRC',
+    description:
+      'Registro civil de nacimientos, defunciones y reconocimientos, con trámites, citas y generación de actas. Laravel.',
+    href: 'https://github.com/OsmarRosales/PIRC',
+  },
+  {
+    emoji: '🆘',
+    tag: 'Plataforma',
+    name: 'SOS Infancia VE',
+    description:
+      'Plataforma humanitaria para reportar y buscar menores, con mapa de casos y panel de coordinación. Next.js y Supabase.',
+    href: 'https://github.com/Unity-Developer-speed-89/SOSInfanciaVE',
   },
   {
     emoji: '✦',

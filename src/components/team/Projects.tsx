@@ -11,9 +11,9 @@ export default function Projects() {
         <div className="section-divider" />
 
         <div className="projects-grid">
-          {PROJECTS.map((project, index) => (
+          {PROJECTS.map((project) => (
             <article
-              key={`${project.tag}-${index}`}
+              key={project.name}
               className={`project-card${project.soon ? ' project-card--soon' : ''}`}
             >
               <div className={`project-card__thumb${project.soon ? ' project-card__thumb--soon' : ''}`}>
@@ -29,7 +29,7 @@ export default function Projects() {
                     className="project-card__link"
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Ver proyecto"
+                    aria-label={`Ver ${project.name}`}
                   >
                     <ExternalLinkIcon />
                   </a>
