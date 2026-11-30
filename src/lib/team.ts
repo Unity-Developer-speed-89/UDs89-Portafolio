@@ -58,12 +58,15 @@ export const STACK_CATEGORIES: StackCategory[] = [
   },
 ]
 
+export type ProjectVisibility = 'public' | 'private'
+
 export type Project = {
   emoji: string
   tag: string
   name: string
   description: string
   href?: string
+  visibility?: ProjectVisibility
   soon?: boolean
 }
 
@@ -75,6 +78,7 @@ export const PROJECTS: Project[] = [
     description:
       'Gestión académica universitaria: pensum, matrícula, notas, evaluación docente y reportes. Next.js, NestJS y PostgreSQL.',
     href: 'https://grau.uptzulia.edu.ve/',
+    visibility: 'private',
   },
   {
     emoji: '🌐',
@@ -83,6 +87,7 @@ export const PROJECTS: Project[] = [
     description:
       'Sitio institucional de la Universidad Politécnica Territorial del Zulia: oferta académica, servicios estudiantiles y noticias.',
     href: 'https://www.uptzulia.edu.ve/',
+    visibility: 'private',
   },
   {
     emoji: '🚚',
@@ -91,6 +96,7 @@ export const PROJECTS: Project[] = [
     description:
       'Registro de camiones de agua por parroquia, con dashboard, ficha por vehículo y códigos QR. Next.js y NestJS.',
     href: 'https://github.com/ejeoxlac/SIGUM',
+    visibility: 'private',
   },
   {
     emoji: '🏘️',
@@ -99,6 +105,7 @@ export const PROJECTS: Project[] = [
     description:
       'Sistema comunitario de Cabimas para registrar y dar seguimiento a necesidades por parroquia, con mapas y paneles de gestión.',
     href: 'https://github.com/ejeoxlac/SCCSC',
+    visibility: 'private',
   },
   {
     emoji: '🔥',
@@ -107,6 +114,7 @@ export const PROJECTS: Project[] = [
     description:
       'Panel de cobranza y facturación de gas para operación interna. Frontend en Next.js y API en Go con PostgreSQL.',
     href: 'https://github.com/Unity-Developer-speed-89/SPGAS',
+    visibility: 'private',
   },
   {
     emoji: '📜',
@@ -115,6 +123,7 @@ export const PROJECTS: Project[] = [
     description:
       'Registro civil de nacimientos, defunciones y reconocimientos, con trámites, citas y generación de actas. Laravel.',
     href: 'https://github.com/OsmarRosales/PIRC',
+    visibility: 'private',
   },
   {
     emoji: '🆘',
@@ -123,6 +132,7 @@ export const PROJECTS: Project[] = [
     description:
       'Plataforma humanitaria para reportar y buscar menores, con mapa de casos y panel de coordinación. Next.js y Supabase.',
     href: 'https://github.com/Unity-Developer-speed-89/SOSInfanciaVE',
+    visibility: 'public',
   },
   {
     emoji: '✦',

@@ -20,7 +20,16 @@ export default function Projects() {
                 <span className="project-card__emoji">{project.emoji}</span>
               </div>
               <div className="project-card__body">
-                <span className="project-card__tag">{project.tag}</span>
+                <div className="project-card__tags">
+                  <span className="project-card__tag">{project.tag}</span>
+                  {project.visibility && (
+                    <span
+                      className={`project-card__tag project-card__tag--${project.visibility}`}
+                    >
+                      {project.visibility === 'public' ? 'Público' : 'Privado'}
+                    </span>
+                  )}
+                </div>
                 <h3 className="project-card__name">{project.name}</h3>
                 <p className="project-card__desc">{project.description}</p>
                 {project.href && (
