@@ -1,5 +1,7 @@
 export const CONTACT_EMAIL = 'contact@uds89.com'
 
+export const CONTACT_GITHUB = 'https://github.com/Unity-Developer-speed-89'
+
 export const CONTACT_TEXT =
   'Estamos abiertos a proyectos, colaboraciones y consultas. Cuéntanos tu idea y el equipo UDs89 te responderá lo antes posible.'
 
@@ -69,7 +71,7 @@ export const PROJECTS: Project[] = [
   {
     emoji: '🎓',
     tag: 'Sistema académico',
-    name: 'GRAU — UPTZ',
+    name: 'GRAU',
     description:
       'Gestión académica universitaria: pensum, matrícula, notas, evaluación docente y reportes. Next.js, NestJS y PostgreSQL.',
     href: 'https://grau.uptzulia.edu.ve/',
@@ -77,7 +79,7 @@ export const PROJECTS: Project[] = [
   {
     emoji: '🌐',
     tag: 'Sitio web',
-    name: 'Portal UPTZ',
+    name: 'Web UPTZ',
     description:
       'Sitio institucional de la Universidad Politécnica Territorial del Zulia: oferta académica, servicios estudiantiles y noticias.',
     href: 'https://www.uptzulia.edu.ve/',
@@ -132,7 +134,7 @@ export const PROJECTS: Project[] = [
 ]
 
 export type SocialLink = {
-  type: 'github' | 'instagram' | 'linkedin' | 'beacons'
+  type: 'web' | 'github' | 'linkedin' | 'x' | 'instagram' | 'beacons'
   href: string
   label: string
 }
@@ -149,15 +151,17 @@ export type TeamMember = {
 export const TEAM_MEMBERS: TeamMember[] = [
   {
     initials: 'BN',
-    name: 'Bill Niño',
+    name: 'Bill Anthony Niño Riera',
     role: 'Líder',
     badge: 'Líder del equipo',
     badgeVariant: 'teal',
     socials: [
-      { type: 'github', href: '#', label: 'GitHub de Bill Niño' },
-      { type: 'instagram', href: '#', label: 'Instagram de Bill Niño' },
-      { type: 'linkedin', href: '#', label: 'LinkedIn de Bill Niño' },
-      { type: 'beacons', href: '#', label: 'Beacons de Bill Niño' },
+      { type: 'web', href: 'https://ejeoxlac.com', label: 'Web de Ejeoxlac' },
+      { type: 'github', href: 'https://github.com/ejeoxlac', label: 'GitHub de Ejeoxlac' },
+      { type: 'linkedin', href: 'https://www.linkedin.com/in/ejeoxlac/', label: 'LinkedIn de Ejeoxlac' },
+      { type: 'instagram', href: 'https://www.instagram.com/ejeoxlac/', label: 'Instagram de Ejeoxlac' },
+      { type: 'x', href: 'https://x.com/ejeoxlac', label: 'X de Ejeoxlac' },
+      { type: 'beacons', href: 'https://beacons.ai/ejeoxlac', label: 'Beacons de Ejeoxlac' },
     ],
   },
   {
