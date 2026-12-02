@@ -12,7 +12,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer__inner">
         <Logo ariaLabel={t.logo.aria} />
-        <p className="footer__text">© {year} - UDs89 — Technological Services</p>
+        <p className="footer__text">© {year} - UDs89 — {t.hero.eyebrow}</p>
         <nav className="footer__links" aria-label={t.footer.linksAria}>
           <a
             href={CONTACT_GITHUB}

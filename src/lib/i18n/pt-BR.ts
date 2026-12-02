@@ -23,7 +23,7 @@ export const ptBR: Dictionary = {
     aria: 'UDs89 — Início',
   },
   hero: {
-    eyebrow: 'Technological Services',
+    eyebrow: 'Serviços tecnológicos',
     titleBefore: 'Construímos soluções ',
     titleAccent: 'digitais',
     titleAfter: ' que importam',

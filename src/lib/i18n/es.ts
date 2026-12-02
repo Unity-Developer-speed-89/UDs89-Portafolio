@@ -23,7 +23,7 @@ export const es: Dictionary = {
     aria: 'UDs89 — Inicio',
   },
   hero: {
-    eyebrow: 'Technological Services',
+    eyebrow: 'Servicios tecnológicos',
     titleBefore: 'Construimos soluciones ',
     titleAccent: 'digitales',
     titleAfter: ' que importan',
