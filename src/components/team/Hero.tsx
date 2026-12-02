@@ -1,5 +1,6 @@
 'use client'
 
+import { useI18n } from '@/lib/i18n'
 import Section from './Section'
 
 const TRACES = [
@@ -101,27 +102,28 @@ function CircuitGraphic() {
 }
 
 export default function Hero() {
+  const { t } = useI18n()
+
   return (
     <Section id="hero" className="hero section">
       <CircuitGraphic />
       <div className="container hero__content">
         <p className="eyebrow">
           <span className="eyebrow__line" />
-          Technological Services
+          {t.hero.eyebrow}
         </p>
         <h1 className="hero__title">
-          Construimos soluciones <span className="text-accent">digitales</span> que importan
+          {t.hero.titleBefore}
+          <span className="text-accent">{t.hero.titleAccent}</span>
+          {t.hero.titleAfter}
         </h1>
-        <p className="hero__desc">
-          Somos un equipo de desarrolladores apasionados por el mundo digital, enfocados en
-          construir aplicaciones y páginas web con bases sólidas para el futuro.
-        </p>
+        <p className="hero__desc">{t.hero.desc}</p>
         <div className="hero__actions">
           <a href="#proyectos" className="btn btn--primary">
-            Ver proyectos
+            {t.hero.ctaProjects}
           </a>
           <a href="#equipo" className="btn btn--ghost">
-            Conoce al equipo
+            {t.hero.ctaTeam}
           </a>
         </div>
       </div>

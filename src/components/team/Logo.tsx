@@ -6,11 +6,12 @@ const LOGO_MARK_HEIGHT = 162
 
 type LogoProps = {
   href?: string
+  ariaLabel?: string
 }
 
-export default function Logo({ href = '#hero' }: LogoProps) {
+export default function Logo({ href = '#hero', ariaLabel = 'UDs89 — Inicio' }: LogoProps) {
   return (
-    <a href={href} className="logo" aria-label="UDs89 — Inicio">
+    <a href={href} className="logo" aria-label={ariaLabel}>
       <Image
         src={LOGO_MARK_SRC}
         alt=""

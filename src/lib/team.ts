@@ -1,35 +1,34 @@
+import type { NavItemId, StackCategoryId, StatKey, TeamMemberId } from '@/lib/i18n/types'
+
 export const CONTACT_EMAIL = 'contact@uds89.com'
 
 export const CONTACT_GITHUB = 'https://github.com/Unity-Developer-speed-89'
 
-export const CONTACT_TEXT =
-  'Estamos abiertos a proyectos, colaboraciones y consultas. Cuéntanos tu idea y el equipo UDs89 te responderá lo antes posible.'
-
 export const NAV_LINKS = [
-  { href: '#nosotros', label: 'Nosotros', section: 'nosotros' },
-  { href: '#stack', label: 'Stack', section: 'stack' },
-  { href: '#proyectos', label: 'Proyectos', section: 'proyectos' },
-  { href: '#equipo', label: 'Equipo', section: 'equipo' },
-  { href: '#contacto', label: 'Contacto', section: 'contacto' },
-] as const
+  { href: '#nosotros', section: 'nosotros' },
+  { href: '#stack', section: 'stack' },
+  { href: '#proyectos', section: 'proyectos' },
+  { href: '#equipo', section: 'equipo' },
+  { href: '#contacto', section: 'contacto' },
+] as const satisfies ReadonlyArray<{ href: string; section: NavItemId }>
 
 export const STATS = [
-  { number: '3', label: 'Integrantes' },
-  { number: '7+', label: 'Proyectos' },
-  { number: '10+', label: 'Tecnologías' },
-  { number: '100%', label: 'Dedicación' },
-] as const
+  { number: '3', key: 'members' },
+  { number: '7+', key: 'projects' },
+  { number: '10+', key: 'techs' },
+  { number: '100%', key: 'dedication' },
+] as const satisfies ReadonlyArray<{ number: string; key: StatKey }>
 
 export type TechColor = 'teal' | 'purple' | 'amber'
 
 export type StackCategory = {
-  label: string
+  id: StackCategoryId
   technologies: { name: string; color: TechColor }[]
 }
 
 export const STACK_CATEGORIES: StackCategory[] = [
   {
-    label: 'Backend & Frameworks',
+    id: 'backend',
     technologies: [
       { name: 'NestJS', color: 'teal' },
       { name: 'Node.js', color: 'teal' },
@@ -39,18 +38,18 @@ export const STACK_CATEGORIES: StackCategory[] = [
     ],
   },
   {
-    label: 'Frontend',
+    id: 'frontend',
     technologies: [{ name: 'Next.js', color: 'teal' }],
   },
   {
-    label: 'Bases de datos',
+    id: 'databases',
     technologies: [
       { name: 'PostgreSQL', color: 'purple' },
       { name: 'SQLite', color: 'purple' },
     ],
   },
   {
-    label: 'Infraestructura',
+    id: 'infra',
     technologies: [
       { name: 'Ubuntu Server', color: 'amber' },
       { name: 'Debian', color: 'amber' },
@@ -62,9 +61,7 @@ export type ProjectVisibility = 'public' | 'private'
 
 export type Project = {
   emoji: string
-  tag: string
   name: string
-  description: string
   href?: string
   visibility?: ProjectVisibility
   soon?: boolean
@@ -73,72 +70,49 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     emoji: '🎓',
-    tag: 'Sistema académico',
     name: 'GRAU',
-    description:
-      'Gestión académica universitaria: pensum, matrícula, notas, evaluación docente y reportes. Next.js, NestJS y PostgreSQL.',
     href: 'https://grau.uptzulia.edu.ve/',
     visibility: 'private',
   },
   {
     emoji: '🌐',
-    tag: 'Sitio web',
     name: 'Web UPTZ',
-    description:
-      'Sitio institucional de la Universidad Politécnica Territorial del Zulia: oferta académica, servicios estudiantiles y noticias.',
     href: 'https://www.uptzulia.edu.ve/',
     visibility: 'private',
   },
   {
     emoji: '🚚',
-    tag: 'Web App',
     name: 'SIGUM',
-    description:
-      'Registro de camiones de agua por parroquia, con dashboard, ficha por vehículo y códigos QR. Next.js y NestJS.',
     href: 'https://github.com/ejeoxlac/SIGUM',
     visibility: 'private',
   },
   {
     emoji: '🏘️',
-    tag: 'Web App',
     name: 'SCCSC',
-    description:
-      'Sistema comunitario de Cabimas para registrar y dar seguimiento a necesidades por parroquia, con mapas y paneles de gestión.',
     href: 'https://github.com/ejeoxlac/SCCSC',
     visibility: 'private',
   },
   {
     emoji: '🔥',
-    tag: 'Panel interno',
     name: 'SPGAS',
-    description:
-      'Panel de cobranza y facturación de gas para operación interna. Frontend en Next.js y API en Go con PostgreSQL.',
     href: 'https://github.com/Unity-Developer-speed-89/SPGAS',
     visibility: 'private',
   },
   {
     emoji: '📜',
-    tag: 'Web App',
     name: 'PIRC',
-    description:
-      'Registro civil de nacimientos, defunciones y reconocimientos, con trámites, citas y generación de actas. Laravel.',
     href: 'https://github.com/OsmarRosales/PIRC',
     visibility: 'private',
   },
   {
     emoji: '🆘',
-    tag: 'Plataforma',
     name: 'SOS Infancia VE',
-    description:
-      'Plataforma humanitaria para reportar y buscar menores, con mapa de casos y panel de coordinación. Next.js y Supabase.',
     href: 'https://github.com/Unity-Developer-speed-89/SOSInfanciaVE',
     visibility: 'public',
   },
   {
     emoji: '✦',
-    tag: 'En desarrollo',
-    name: 'Próximamente',
-    description: 'Nuevos proyectos en camino. Estamos trabajando en algo interesante.',
+    name: 'soon',
     soon: true,
   },
 ]
@@ -150,10 +124,8 @@ export type SocialLink = {
 }
 
 export type TeamMember = {
-  initials: string
+  initials: TeamMemberId
   name: string
-  role: string
-  badge: string
   badgeVariant: 'teal' | 'gray'
   socials: SocialLink[]
 }
@@ -162,8 +134,6 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     initials: 'BN',
     name: 'Bill Anthony Niño Riera',
-    role: 'Líder',
-    badge: 'Líder del equipo',
     badgeVariant: 'teal',
     socials: [
       { type: 'web', href: 'https://ejeoxlac.com', label: 'Web de Ejeoxlac' },
@@ -177,8 +147,6 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     initials: 'DC',
     name: 'Danis Chirinos',
-    role: 'Asesor',
-    badge: 'Asesoría',
     badgeVariant: 'teal',
     socials: [
       { type: 'github', href: '#', label: 'GitHub de Danis Chirinos' },
@@ -190,8 +158,6 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     initials: 'OR',
     name: 'Osmar Rosales',
-    role: 'Apoyo',
-    badge: 'Soporte',
     badgeVariant: 'gray',
     socials: [
       { type: 'github', href: '#', label: 'GitHub de Osmar Rosales' },
@@ -201,6 +167,3 @@ export const TEAM_MEMBERS: TeamMember[] = [
     ],
   },
 ]
-
-export const ABOUT_TEXT =
-  'Somos un equipo de informáticos con el objetivo de mejorar continuamente en el mundo digital. Nos especializamos en el desarrollo de aplicaciones y páginas web, con la mira puesta en construir una base sólida para nuestro crecimiento profesional. Cada proyecto que tomamos es una oportunidad para aprender, innovar y demostrar que la calidad no está reservada solo para las grandes empresas.'
