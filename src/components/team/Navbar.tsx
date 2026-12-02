@@ -108,7 +108,7 @@ export default function Navbar() {
   return (
     <header className="navbar" id="navbar">
       <div className="container navbar__inner">
-        <Logo ariaLabel={t.logo.aria} />
+        <Logo ariaLabel={t.logo.aria} animated />
 
         <div className="navbar__end">
           <nav className="navbar__nav" id="nav-menu" aria-label={t.nav.aria}>

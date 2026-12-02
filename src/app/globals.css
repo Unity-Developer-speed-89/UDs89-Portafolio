@@ -287,17 +287,74 @@ img, svg {
 
 .logo__mark {
   display: block;
-  height: 1.05rem;
+  height: 1.5rem;
   width: auto;
   flex-shrink: 0;
-  object-fit: contain;
+  overflow: visible;
+  filter: drop-shadow(0 0 0 transparent);
 }
 
-html:not(.dark) .logo__mark {
-  filter: invert(1);
+.logo__fill {
+  fill: currentColor;
+  fill-rule: evenodd;
+  opacity: 1;
+}
+
+.logo__trace {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  vector-effect: non-scaling-stroke;
+}
+
+.navbar .logo--playing .logo__mark {
+  animation: logo-mark-glow 1.2s ease 2.4s forwards;
+}
+
+.navbar .logo--playing .logo__fill {
+  opacity: 0;
+  animation: logo-mark-fill 0.9s ease 1.8s forwards;
+}
+
+.navbar .logo--playing .logo__trace {
+  opacity: 1;
+  filter: drop-shadow(0 0 3px var(--accent));
+  animation:
+    logo-mark-draw 2.2s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards,
+    logo-mark-trace-out 0.6s ease 2.2s forwards;
+}
+
+@keyframes logo-mark-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes logo-mark-trace-out {
+  to { opacity: 0; }
+}
+
+@keyframes logo-mark-fill {
+  to { opacity: 1; }
+}
+
+@keyframes logo-mark-glow {
+  0% {
+    filter: drop-shadow(0 0 0 transparent);
+  }
+  45% {
+    filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 55%, transparent));
+  }
+  100% {
+    filter: drop-shadow(0 0 0 transparent);
+  }
 }
 
 .logo__wordmark {
+  position: relative;
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 1.25rem;
@@ -306,8 +363,106 @@ html:not(.dark) .logo__mark {
   white-space: nowrap;
 }
 
+.logo__wordmark::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -0.28rem;
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.logo__letter {
+  display: inline-block;
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.25s ease,
+    text-shadow 0.35s ease;
+}
+
 .logo__accent {
   color: var(--accent);
+}
+
+.logo:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+.navbar .logo:hover .logo__letter,
+.navbar .logo:focus-visible .logo__letter {
+  transform: translateY(-3px);
+}
+
+.navbar .logo:hover .logo__letter:nth-child(2),
+.navbar .logo:focus-visible .logo__letter:nth-child(2) {
+  transition-delay: 0.04s;
+}
+
+.navbar .logo:hover .logo__letter:nth-child(3),
+.navbar .logo:focus-visible .logo__letter:nth-child(3) {
+  transition-delay: 0.08s;
+}
+
+.navbar .logo:hover .logo__letter:nth-child(4),
+.navbar .logo:focus-visible .logo__letter:nth-child(4) {
+  transition-delay: 0.12s;
+}
+
+.navbar .logo:hover .logo__letter:nth-child(5),
+.navbar .logo:focus-visible .logo__letter:nth-child(5) {
+  transition-delay: 0.16s;
+}
+
+.navbar .logo:hover .logo__accent,
+.navbar .logo:focus-visible .logo__accent {
+  text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 75%, transparent);
+}
+
+.navbar .logo:hover .logo__wordmark::after,
+.navbar .logo:focus-visible .logo__wordmark::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo__letter,
+  .logo__wordmark::after {
+    transition: color 0.2s ease;
+  }
+
+  .navbar .logo--playing .logo__mark,
+  .navbar .logo--playing .logo__fill,
+  .navbar .logo--playing .logo__trace {
+    animation: none;
+    filter: none;
+  }
+
+  .navbar .logo--playing .logo__trace {
+    opacity: 0;
+  }
+
+  .navbar .logo--playing .logo__fill {
+    opacity: 1;
+  }
+
+  .navbar .logo:hover .logo__letter,
+  .navbar .logo:focus-visible .logo__letter,
+  .navbar .logo:hover .logo__wordmark::after,
+  .navbar .logo:focus-visible .logo__wordmark::after {
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .navbar .logo:hover .logo__wordmark,
+  .navbar .logo:focus-visible .logo__wordmark {
+    color: var(--accent);
+  }
 }
 
 /* ===== NAVBAR ===== */
